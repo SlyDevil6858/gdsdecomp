@@ -844,7 +844,7 @@ jobs:
 
           func _ready() -> void:
               layer = 100
-              # TouchControls is a project autoload; do not create a duplicate here.
+              # TouchControls is attached to the gameplay scene; do not create a duplicate here.
 
               notification = NOTIFICATION_SCENE.instantiate()
               notification.preview_mode = false
@@ -910,7 +910,6 @@ jobs:
           test -f recovered/UI/Achievements/AchievementNotificationPreview.tscn
           test -f recovered/UI/TouchControls/TouchControls.gd
           test -f recovered/UI/TouchControls/TouchControls.tscn
-          grep -q '^TouchControls=' recovered/project.godot
           ! grep -q 'TOUCH_CONTROLS_SCENE' recovered/UI/Achievements/AchievementTestOverlay.gd
           grep -q 'FACE_ACTIONS' recovered/UI/Achievements/AchievementTestOverlay.gd
           grep -q '_queue_next_achievement' recovered/UI/Achievements/AchievementTestOverlay.gd

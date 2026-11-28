@@ -1,4 +1,4 @@
-name: DEWDROP iOS IPA - Achievement Popup Test
+name: DEWDROP ACHIEVEMENTS POPUP TEST
 
 on:
   workflow_dispatch:

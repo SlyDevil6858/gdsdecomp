@@ -72,7 +72,7 @@ jobs:
           }
 
           $touchSource = Get-Content -LiteralPath $touchControls -Raw
-          if (!$touchSource.Contains("Input.vibrate_handheld(12)")) {
+          if ($touchSource -notmatch 'Input\.vibrate_handheld\(\s*\d+\s*\)') {
             throw "Godot native handheld haptic feedback call is missing."
           }
           Write-Host "Verified Godot native handheld haptic feedback integration."

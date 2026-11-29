@@ -841,6 +841,7 @@ jobs:
           var next_achievement_index := 0
           var notification_queue: Array[String] = []
           var notification_playing := false
+          var armed_face_actions: Dictionary = {}
 
           func _ready() -> void:
               layer = 100
@@ -851,12 +852,28 @@ jobs:
               add_child(notification)
               notification.get_node("Timer").timeout.connect(_on_notification_timeout)
 
+              # Ignore buttons already held when the game/autoload starts. A
+              # deliberate release followed by a fresh press arms each action.
+              await get_tree().process_frame
+              for action in FACE_ACTIONS:
+                  armed_face_actions[action] = not Input.is_action_pressed(action)
+
           func _input(event: InputEvent) -> void:
               if not event is InputEventAction:
                   return
               var action_event := event as InputEventAction
-              if action_event.pressed and action_event.action in FACE_ACTIONS:
-                  _queue_next_achievement()
+              if action_event.action not in FACE_ACTIONS:
+                  return
+
+              if not action_event.pressed:
+                  armed_face_actions[action_event.action] = true
+                  return
+
+              if not armed_face_actions.get(action_event.action, false):
+                  return
+
+              armed_face_actions[action_event.action] = false
+              _queue_next_achievement()
 
           func _queue_next_achievement() -> void:
               notification_queue.append(ACHIEVEMENT_NAMES[next_achievement_index])

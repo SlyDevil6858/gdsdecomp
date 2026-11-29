@@ -850,15 +850,6 @@ jobs:
               notification.preview_mode = false
               add_child(notification)
               notification.get_node("Timer").timeout.connect(_on_notification_timeout)
-              if Steam.has_signal("achievement_unlocked"):
-                  Steam.achievement_unlocked.connect(_on_game_achievement_unlocked)
-
-          func _on_game_achievement_unlocked(achievement_name: String) -> void:
-              _queue_named_achievement(achievement_name)
-
-          func _queue_named_achievement(achievement_name: String) -> void:
-              notification_queue.append(achievement_name)
-              _play_next_achievement()
 
           func _input(event: InputEvent) -> void:
               if not event is InputEventAction:

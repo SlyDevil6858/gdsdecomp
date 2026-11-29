@@ -11,7 +11,7 @@ on:
       decompiled_folder:
         description: "Folder containing the decompiled Godot project (relative to the game repository root)"
         required: true
-        default: "DEWDROP"
+        default: "PC/DEWDROP"
         type: string
       build_number:
         description: "iOS build number shown in-game and stored in the IPA"
